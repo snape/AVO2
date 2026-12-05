@@ -181,11 +181,7 @@ pkg_deb(
         no_match_error = "Unsupported CPU for //:deb. Supported CPUs: aarch64, x86_64.",
     ),
     data = ":tar",
-    depends = [
-        "libc6",
-        "libgcc-s1",
-        "libstdc++6",
-    ],
+    depends = ["libc6"],
     description = "Reciprocal Collision Avoidance with Acceleration-Velocity Obstacles",
     homepage = "https://gamma.cs.unc.edu/AVO/",
     license = "Apache-2",
