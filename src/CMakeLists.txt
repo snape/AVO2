@@ -38,45 +38,43 @@ add_library(${AVO_LIBRARY})
 
 include(GenerateExportHeader)
 
-generate_export_header(${AVO_LIBRARY}
-  EXPORT_FILE_NAME Export.h)
+generate_export_header(${AVO_LIBRARY} EXPORT_FILE_NAME Export.h)
 
-target_sources(${AVO_LIBRARY}
+target_sources(
+  ${AVO_LIBRARY}
   PUBLIC
     FILE_SET HEADERS
-    BASE_DIRS
-      "${CMAKE_CURRENT_BINARY_DIR}"
-      "${CMAKE_CURRENT_SOURCE_DIR}"
-    FILES
-      "${CMAKE_CURRENT_BINARY_DIR}/Export.h"
-      AVO.h
-      Line.h
-      Simulator.h
-      Vector2.h
-    PRIVATE
-      Agent.cc
-      Agent.h
-      KdTree.cc
-      KdTree.h
-      Line.cc
-      Simulator.cc
-      Vector2.cc)
+      BASE_DIRS "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}"
+      FILES
+        "${CMAKE_CURRENT_BINARY_DIR}/Export.h"
+        AVO.h
+        Line.h
+        Simulator.h
+        Vector2.h
+  PRIVATE Agent.cc Agent.h KdTree.cc KdTree.h Line.cc Simulator.cc Vector2.cc
+)
 
-set_target_properties(${AVO_LIBRARY} PROPERTIES
-  CXX_VISIBILITY_PRESET hidden
-  SOVERSION ${PROJECT_VERSION_MAJOR}
-  VERSION ${PROJECT_VERSION}
-  VISIBILITY_INLINES_HIDDEN ON)
+set_target_properties(
+  ${AVO_LIBRARY}
+  PROPERTIES
+    CXX_VISIBILITY_PRESET hidden
+    SOVERSION ${PROJECT_VERSION_MAJOR}
+    VERSION ${PROJECT_VERSION}
+    VISIBILITY_INLINES_HIDDEN ON
+)
 
-if(ENABLE_INTERPROCEDURAL_OPTIMIZATION
-    AND AVO_INTERPROCEDURAL_OPTIMIZATION_SUPPORTED)
-  set_target_properties(${AVO_LIBRARY} PROPERTIES
-    INTERPROCEDURAL_OPTIMIZATION ON)
+if(
+  ENABLE_INTERPROCEDURAL_OPTIMIZATION
+  AND AVO_INTERPROCEDURAL_OPTIMIZATION_SUPPORTED
+)
+  set_target_properties(
+    ${AVO_LIBRARY}
+    PROPERTIES INTERPROCEDURAL_OPTIMIZATION ON
+  )
 endif()
 
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.1)
-  set_target_properties(${AVO_LIBRARY} PROPERTIES
-    SPDX_LICENSE Apache-2.0)
+  set_target_properties(${AVO_LIBRARY} PROPERTIES SPDX_LICENSE Apache-2.0)
 endif()
 
 if(WIN32)
@@ -93,59 +91,69 @@ endif()
 
 add_library(${PROJECT_NAME}::${AVO_LIBRARY} ALIAS ${AVO_LIBRARY})
 
-export(TARGETS ${AVO_LIBRARY} NAMESPACE ${PROJECT_NAME}::
-  FILE "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Targets.cmake")
+export(
+  TARGETS ${AVO_LIBRARY}
+  NAMESPACE ${PROJECT_NAME}::
+  FILE "${PROJECT_BINARY_DIR}/${PROJECT_NAME}Targets.cmake"
+)
 
 if(ENABLE_INSTALLATION)
-  install(TARGETS ${AVO_LIBRARY}
+  install(
+    TARGETS ${AVO_LIBRARY}
     EXPORT ${PROJECT_NAME}Targets
-    ARCHIVE
-      COMPONENT development
-    FILE_SET HEADERS
-      COMPONENT development
-      DESTINATION ${AVO_INCLUDE_DIR}
-    LIBRARY
-      COMPONENT runtime
-      NAMELINK_COMPONENT development
-    RUNTIME
-      COMPONENT runtime
-    INCLUDES DESTINATION ${AVO_INCLUDE_DIR})
+    ARCHIVE COMPONENT development
+    FILE_SET HEADERS COMPONENT development DESTINATION ${AVO_INCLUDE_DIR}
+    LIBRARY COMPONENT runtime NAMELINK_COMPONENT development
+    RUNTIME COMPONENT runtime
+    INCLUDES DESTINATION ${AVO_INCLUDE_DIR}
+  )
 
-  install(EXPORT ${PROJECT_NAME}Targets
+  install(
+    EXPORT ${PROJECT_NAME}Targets
     COMPONENT development
     DESTINATION ${AVO_DIR}
-    NAMESPACE ${PROJECT_NAME}::)
+    NAMESPACE ${PROJECT_NAME}::
+  )
 
   if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.3)
-    install(PACKAGE_INFO ${AVO_LIBRARY}
+    install(
+      PACKAGE_INFO ${AVO_LIBRARY}
       EXPORT ${PROJECT_NAME}Targets
       COMPONENT development
       VERSION ${PROJECT_VERSION}
-      COMPAT_VERSION ${PROJECT_VERSION_MAJOR}
-      VERSION_SCHEMA simple
+        COMPAT_VERSION ${PROJECT_VERSION_MAJOR}
+        VERSION_SCHEMA simple
       DEFAULT_TARGETS ${AVO_LIBRARY}
-      LICENSE Apache-2.0)
+      LICENSE Apache-2.0
+    )
 
-    export(PACKAGE_INFO ${AVO_LIBRARY}
+    export(
+      PACKAGE_INFO ${AVO_LIBRARY}
       EXPORT ${PROJECT_NAME}Targets
       VERSION ${PROJECT_VERSION}
-      COMPAT_VERSION ${PROJECT_VERSION_MAJOR}
-      VERSION_SCHEMA simple
+        COMPAT_VERSION ${PROJECT_VERSION_MAJOR}
+        VERSION_SCHEMA simple
       DEFAULT_TARGETS ${AVO_LIBRARY}
-      LICENSE Apache-2.0)
+      LICENSE Apache-2.0
+    )
 
     if(ENABLE_CMAKE_EXPERIMENTAL_FEATURES)
-      set(CMAKE_EXPERIMENTAL_GENERATE_SBOM
-        ca494ed3-b261-4205-a01f-603c95e4cae0)
+      set(CMAKE_EXPERIMENTAL_GENERATE_SBOM ca494ed3-b261-4205-a01f-603c95e4cae0)
 
-      install(SBOM ${AVO_LIBRARY}
+      install(
+        SBOM
+        ${AVO_LIBRARY}
         EXPORT ${PROJECT_NAME}Targets
         COMPONENT development
-        LICENSE Apache-2.0)
+        LICENSE
+        Apache-2.0
+      )
 
-      export(SBOM ${AVO_LIBRARY}
+      export(
+        SBOM ${AVO_LIBRARY}
         EXPORT ${PROJECT_NAME}Targets
-        LICENSE Apache-2.0)
+        LICENSE Apache-2.0
+      )
     endif()
   endif()
 endif()
