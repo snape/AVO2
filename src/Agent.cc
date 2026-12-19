@@ -327,7 +327,6 @@ void Agent::computeNewVelocity(float timeStep) {
     const float combinedRadiusSq = combinedRadius * combinedRadius;
 
     std::deque<Vector2> boundary;
-    bool convex = false;
     float left = 0.0F;  // 1 if left, -1 if right.
     Vector2 cutoffCenter;
     float cutoffRadius = 0.0F;
@@ -383,6 +382,7 @@ void Agent::computeNewVelocity(float timeStep) {
       // No collision. Check if current velocity in VO to see if convex.
       const float discr = combinedRadiusSq * absSq(relativeVelocity) -
                           determinant * determinant;
+      bool convex = false;
 
       if (discr >= 0.0F) {
         convex = std::sqrt(discr) - relativePosition * relativeVelocity >= 0.0F;
