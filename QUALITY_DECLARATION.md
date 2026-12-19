@@ -271,23 +271,43 @@ run in CI.
 
 ### Linters and Static Analysis [4.v]
 
-The following linters and static analysis tools are enforced, with all warnings
-treated as errors in CI:
+The following linters and formatters are enforced, with all warnings treated as
+errors in CI (except `yamllint` line-length warnings, since CI runs without
+`--strict`):
 
+- **actionlint**: workflow validation via
+  [`.github/workflows/actionlint.yml`](.github/workflows/actionlint.yml)
+- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+  and [`.github/workflows/buildifier.yml`](.github/workflows/buildifier.yml)
+- **check-jsonschema**: JSON and YAML schema validation via
+  [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml)
 - **clang-format**: code formatting enforced via [`.clang-format`](.clang-format)
   (Google style with `PointerAlignment: Right`) and
   [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml)
-- **include-what-you-use**: include hygiene checked via
-  [`.iwyu_mappings.imp`](.iwyu_mappings.imp) and
-  [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml)
 - **clang-tidy**: static analysis via [`.clang-tidy`](.clang-tidy), enabling
   `bugprone-*`, `cert-*`, `clang-analyzer-*`, `cppcoreguidelines-*`,
   `google-*`, `performance-*`, `portability-*`, `readability-*`, and
   `openmp-*` checks, with `WarningsAsErrors: '*'`
+- **include-what-you-use**: include hygiene checked via
+  [`.iwyu_mappings.imp`](.iwyu_mappings.imp) and
+  [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml)
+- **codespell**: spell checking via
+  [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml)
 - **cpplint**: Google C++ style enforcement via [`CPPLINT.cfg`](CPPLINT.cfg)
-- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+  and [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml)
 - **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
   [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
+- **hadolint**: Dockerfile linting via [`.hadolint.yaml`](.hadolint.yaml) and
+  [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml)
+- **markdownlint**: Markdown linting via
+  [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml)
+- **meson format**: Meson build file formatting enforced via
+  [`.github/workflows/meson-format.yml`](.github/workflows/meson-format.yml)
+- **validate-cff**: CFF schema validation via
+  [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml)
+- **yamllint**: YAML file linting via
+  [`.github/workflows/yamllint.yml`](.github/workflows/yamllint.yml) and
+  [`.yamllint.yaml`](.yamllint.yaml)
 - **CodeQL**: GitHub's semantic code analysis for C++ via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
 - **cppcheck**: static analysis with all checks enabled and suppressions
