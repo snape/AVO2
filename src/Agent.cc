@@ -228,7 +228,8 @@ void linearProgram3(const std::vector<Line> &lines, std::size_t numObstLines,
       for (std::size_t j = numObstLines; j < lineNo; ++j) {
         Line line;
 
-        float determinant = det(lines[lineNo].direction, lines[j].direction);
+        const float determinant =
+            det(lines[lineNo].direction, lines[j].direction);
 
         if (std::fabs(determinant) <= AVO_EPSILON) {
           // Line i and line j are parallel.
@@ -296,8 +297,8 @@ void Agent::computeNewVelocity(float timeStep) {
   boundary_.clear();
   orcaLines_.clear();
 
-  float speed = abs(velocity_);
-  Vector2 direction = velocity_ / speed;
+  const float speed = abs(velocity_);
+  const Vector2 direction = velocity_ / speed;
 
   Line speedLine;
 
@@ -399,7 +400,7 @@ void Agent::computeNewVelocity(float timeStep) {
         boundary.push_front(boundaryAVO(relativePosition, relativeVelocity,
                                         left * combinedRadius, accelInterval_,
                                         t));
-        float boundaryFrontX = boundary.front().x_;
+        const float boundaryFrontX = boundary.front().x_;
 
         if (boundaryFrontX != boundaryFrontX) {
           // Boundary not well-defined.
@@ -499,7 +500,7 @@ void Agent::computeNewVelocity(float timeStep) {
           if (absSq(q) > rSq) {
             // Compute intersection point of cutoff arc and disc and create
             // line.
-            std::pair<Vector2, Vector2> p = circleCircleIntersection(
+            const std::pair<Vector2, Vector2> p = circleCircleIntersection(
                 accelInterval_ * combinedMaxAccel, cutoffRadius, cutoffCenter);
 
             if (-left * leftOf(intersections.back(), cutoffCenter, p.first) >
@@ -509,8 +510,7 @@ void Agent::computeNewVelocity(float timeStep) {
               q = p.second;
             }
 
-            line.direction =
-                static_cast<float>(left) * normalize(intersections.back() - q);
+            line.direction = left * normalize(intersections.back() - q);
             line.point = 0.5F * q;
             orcaLines_.push_back(line);
             continue;
@@ -551,8 +551,7 @@ void Agent::computeNewVelocity(float timeStep) {
     }
 
     line.direction =
-        static_cast<float>(left) *
-        normalize(boundary[minSegment + 1U] - boundary[minSegment]);
+        left * normalize(boundary[minSegment + 1U] - boundary[minSegment]);
     line.point = 0.5F * boundary[minSegment];
     orcaLines_.push_back(line);
   }

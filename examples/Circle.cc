@@ -49,6 +49,7 @@
 
 const float AVO_TWO_PI = 6.283185307179586F;
 
+namespace {
 bool haveReachedGoals(const AVO::Simulator &simulator,
                       const std::vector<AVO::Vector2> &goals) {
   for (std::size_t i = 0U; i < simulator.getNumAgents(); ++i) {
@@ -59,6 +60,7 @@ bool haveReachedGoals(const AVO::Simulator &simulator,
 
   return true;
 }
+}  // namespace
 
 int main() {
   AVO::Simulator simulator;
@@ -86,7 +88,7 @@ int main() {
       std::cout << " " << simulator.getAgentPosition(i);
     }
 
-    std::cout << std::endl;
+    std::cout << '\n';
 #endif  // AVO_OUTPUT_TIME_AND_POSITIONS
 
     for (std::size_t i = 0U; i < simulator.getNumAgents(); ++i) {
