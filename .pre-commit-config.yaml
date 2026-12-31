@@ -50,7 +50,7 @@ repos:
           - parsable
 
   - repo: https://github.com/BlankSpruce/gersemi-pre-commit
-    rev: 0.30.0
+    rev: 0.30.3
     hooks:
       - id: gersemi
         name: gersemi
@@ -74,7 +74,7 @@ repos:
         name: cpplint
 
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.17.0
+    rev: v2.20.0
     hooks:
       - id: hadolint
         name: hadolint
